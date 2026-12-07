@@ -23,7 +23,7 @@ Pildid võetakse kaustast `~/pildid`. Slaidid vahetuvad iga 12 sekundi järel ja
 
 Pildikausta kontrollitakse iga 30 sekundi järel. Uued pildid tulevad automaatselt nimekirja, kuid slaidiesitlus käib oma järjekorras edasi, nii et uut pilti ei näe kohe.
 
-Toetatud on JPG, PNG ja WebP. Suuri pilte vähendatakse enne ekraanile saatmist ning väiksem koopia hoitakse vahemälus. Originaalfaili ei muudeta. Ühe üleslaaditava faili piir on 64 MiB ja foto tohib olla kuni 20 megapikslit. Pi 3 mälu on 1 GB, seega väga suure piltide hunniku esmakordne töötlemine võtab aega.
+Toetatud on JPG, PNG ja WebP. Suuri pilte vähendatakse enne ekraanile saatmist ning väiksem koopia hoitakse vahemälus. Originaalfaili ei muudeta. Ühe üleslaaditava faili piir on 64 MiB ja foto tohib olla kuni 60 megapikslit. Üle 20 MP pilte kuvab brauser originaalsuuruses failist, sest nende vähendamine GD-ga võib Pi mälu täis võtta. Pi 3 mälu on 1 GB, seega väga suure piltide hunniku esmakordne töötlemine võtab aega.
 
 ## Failid
 
@@ -379,7 +379,7 @@ getfacl ~/pildid
 sudo -u www-data test -w ~/pildid && echo OK
 ```
 
-**Fail on liiga suur.** Kontrolli PHP `upload_max_filesize` ja `post_max_size` väärtusi (samm 6). Pildiraami enda piirid on 64 MiB ühe faili kohta ja kuni 20 MP pildi kohta.
+**Fail on liiga suur.** Kontrolli PHP `upload_max_filesize` ja `post_max_size` väärtusi (samm 6). Pildiraami enda piirid on 64 MiB ühe faili kohta ja kuni 60 MP pildi kohta.
 
 **Pi 3 jääb pilte töödeldes aeglaseks.** Esimesel avamisel tehakse igast pildist vähendatud koopia, see võtab Pi 3 peal aega. Kui kaust on väga suur, anna sellele paar minutit või lisa pilte vähehaaval.
 
