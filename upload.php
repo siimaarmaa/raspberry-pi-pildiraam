@@ -10,6 +10,8 @@ $photoDir = $config['photoDir'];
 $cacheDir = $config['cacheDir'];
 $extensions = $config['extensions'];
 
+const MAX_UPLOAD_MEGAPIXELS = 60;
+
 // Kaitseb vormipäringuid, kui mõni muu veebileht üritab brauserit ära kasutada.
 // Ligipääsu see ei piira: leht ise on endiselt ilma paroolita.
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -285,9 +287,12 @@ if ($method === 'POST') {
     $dimensions = @getimagesize($tmp);
 
     if (!$dimensions || ($dimensions['mime'] ?? '') !== $mime
-        || (int) $dimensions[0] < 1 || (int) $dimensions[1] < 1
-        || (int) $dimensions[0] * (int) $dimensions[1] > 20000000) {
-        respond(415, false, 'Vigane või liiga suure lahutusega pilt (max 20 MP).');
+        || (int) $dimensions[0] < 1 || (int) $dimensions[1] < 1) {
+        respond(415, false, 'Vigane pildifail.');
+    }
+
+    if ((int) $dimensions[0] * (int) $dimensions[1] > MAX_UPLOAD_MEGAPIXELS * 1000000) {
+        respond(422, false, 'Pildi lahutus on liiga suur (max ' . MAX_UPLOAD_MEGAPIXELS . ' MP).');
     }
 
     $original = basename(str_replace('\\', '/', (string) ($f['name'] ?? 'foto')));
@@ -383,7 +388,7 @@ a { color: #a9ceff; }
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Vali üleslaaditavad fotod">
       <div class="symbol">✦</div>
       <strong>Vali fotod või lohista siia</strong>
-      <small>JPG, PNG, WebP · kuni 64 MiB · max 20 MP</small><br>
+      <small>JPG, PNG, WebP · kuni 64 MiB · max <?= MAX_UPLOAD_MEGAPIXELS ?> MP</small><br>
       <span class="action">+ Vali fotod</span>
     </div>
     <input id="files" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
